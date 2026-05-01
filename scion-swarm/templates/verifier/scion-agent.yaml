@@ -1,0 +1,21 @@
+schema_version: "1"
+name: verifier
+description: >
+  Codex Verifier — performs surgical evaluation of the Generator's plan,
+  identifying flaws, edge cases, and security issues. For each flaw found,
+  proposes at least two solutions: one using local/open-source tooling and
+  one using paid APIs, so downstream agents can choose.
+default_harness_config: codex
+agent_instructions: agents.md
+system_prompt: system-prompt.md
+env:
+  AGENT_ROLE: verifier
+  SCION_AGENT_IDENTITY: verifier
+resources:
+  requests:
+    cpu: "2"
+    memory: "4Gi"
+  limits:
+    cpu: "4"
+    memory: "8Gi"
+  disk: "20Gi"

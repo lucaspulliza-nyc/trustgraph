@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# swarm — Single entry point for the Scion multi-agent swarm
+#
+# Usage:
+#   ./swarm launch "Build a REST API"    Launch the swarm with a task
+#   ./swarm status                       Check agent & artifact status
+#   ./swarm logs <agent>                 View agent logs
+#   ./swarm attach <agent>               Attach to an agent session
+#   ./swarm teardown                     Stop all agents
+#   ./swarm install                      Install prerequisites
+#
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+case "${1:-help}" in
+    launch|start|run)
+        shift
+        exec bash "$SCRIPT_DIR/scripts/launch-swarm.sh" "$@"
+        ;;
+    status|ps)
+        exec bash "$SCRIPT_DIR/scripts/status.sh"
+        ;;
+    logs)
+        shift
+        exec scion logs "$@"
+        ;;
+    attach)
+        shift
+        exec scion attach "$@"
+        ;;
+    teardown|stop|down)
+        shift
+        exec bash "$SCRIPT_DIR/scripts/teardown.sh" "$@"
+        ;;
+    install|setup)
+        exec bash "$SCRIPT_DIR/scripts/install-scion.sh"
+        ;;
+    message|msg)
+        shift
+        exec scion message "$@"
+        ;;
+    help|--help|-h)
+        echo ""
+        echo "Scion Multi-Agent Swarm"
+        echo "═══════════════════════"
+        echo ""
+        echo "A Generator → Verifier → Reviser pipeline powered by Scion."
+        echo ""
+        echo "  Generator  (Claude Code)  Researches docs & proposes implementation plans"
+        echo "  Verifier   (Codex)        Evaluates for flaws, proposes dual solutions"
+        echo "  Reviser    (Gemini)       Implements, hunts bugs, reviews system design"
+        echo ""
+        echo "Usage:"
+        echo "  ./swarm launch \"<task>\"        Launch the swarm with a problem statement"
+        echo "  ./swarm launch --task-file f   Launch with task from a file"
+        echo "  ./swarm status                 Check agent & artifact status"
+        echo "  ./swarm logs <agent>           View agent output (generator|verifier|reviser)"
+        echo "  ./swarm attach <agent>         Interact with a running agent"
+        echo "  ./swarm message <agent> <msg>  Send a message to an agent"
+        echo "  ./swarm teardown               Stop and clean up all agents"
+        echo "  ./swarm install                Install prerequisites (Go, Scion, etc.)"
+        echo ""
+        echo "Environment Variables:"
+        echo "  ANTHROPIC_API_KEY    Required for Generator (Claude Code)"
+        echo "  OPENAI_API_KEY       Required for Verifier (Codex)"
+        echo "  GEMINI_API_KEY       Required for Reviser (Gemini CLI)"
+        echo ""
+        echo "Pipeline:"
+        echo "  Problem → Generator → Verifier → Reviser → Done"
+        echo "                ↑                      │"
+        echo "                └──── Loop (max 3x) ───┘"
+        echo ""
+        ;;
+    *)
+        echo "Unknown command: $1"
+        echo "Run './swarm help' for usage."
+        exit 1
+        ;;
+esac

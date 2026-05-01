@@ -1,0 +1,21 @@
+schema_version: "1"
+name: generator
+description: >
+  Claude Code Generator — proposes logical implementation steps grounded in
+  latest-doc research.  Always web-searches official docs before designing
+  any step, ensuring output reflects best-in-class practices and the latest
+  API surface of every tool involved.
+default_harness_config: claude
+agent_instructions: agents.md
+system_prompt: system-prompt.md
+env:
+  AGENT_ROLE: generator
+  SCION_AGENT_IDENTITY: generator
+resources:
+  requests:
+    cpu: "2"
+    memory: "4Gi"
+  limits:
+    cpu: "4"
+    memory: "8Gi"
+  disk: "20Gi"

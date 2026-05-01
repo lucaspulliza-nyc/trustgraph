@@ -1,0 +1,23 @@
+schema_version: "1"
+name: reviser
+description: >
+  Gemini Reviser & System Architect — full-stack implementer who picks the
+  best solutions from the Verifier's report, implements end-to-end, hunts
+  for missed bugs, and then steps back to evaluate overall system design.
+  Uses heavy test-time compute at every stage. Can restart the loop up to
+  3 times if the result is inadequate relative to SOTA.
+default_harness_config: gemini
+agent_instructions: agents.md
+system_prompt: system-prompt.md
+env:
+  AGENT_ROLE: reviser
+  SCION_AGENT_IDENTITY: reviser
+  MAX_LOOP_RESTARTS: "3"
+resources:
+  requests:
+    cpu: "2"
+    memory: "4Gi"
+  limits:
+    cpu: "4"
+    memory: "8Gi"
+  disk: "20Gi"
